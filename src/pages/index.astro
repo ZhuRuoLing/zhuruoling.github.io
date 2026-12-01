@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {getCollection} from 'astro:content';
 import {siteName} from '../data/profile';
 import SiteHeader from '../components/SiteHeader.astro';
+import externalLinks from '../assets/external_links.json';
 import '../styles/home.css';
 
 const posts = (await getCollection('blog', ({data}) => !data.draft)).sort(
@@ -22,33 +23,62 @@ const searchIndex = posts.map((post) => ({
     <main class="home-shell" data-home data-search-index={JSON.stringify(searchIndex)}>
         <SiteHeader/>
 
-        <section class="home-articles" aria-labelledby="articles-heading" data-route-content>
-            <div class="articles-heading">
-                <h2 id="articles-heading">文章</h2>
-                <p data-search-status role="status" aria-live="polite" aria-atomic="true">{posts.length} 篇文章</p>
-                <button class="search-clear" type="button" data-search-clear hidden>清空搜索</button>
-            </div>
-            <div id="home-posts" class="home-posts">
-                {posts.map((post) => (
-                        <article class="panel post-card reveal-card" data-reveal data-tilt data-post-id={post.id}>
-                            <time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0, 10)}</time>
-                            <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
-                            {post.data.description && <p class="post-description">{post.data.description}</p>}
-                            {post.data.tags.length > 0 && (
-                                    <ul class="post-tags" aria-label="文章标签">
-                                        {post.data.tags.map((tag) => (
-                                                <li>
-                                                    <button type="button" data-search-tag={tag}
-                                                            aria-label={`搜索标签 ${tag}`}>#{tag}</button>
-                                                </li>
-                                        ))}
-                                    </ul>
-                            )}
-                        </article>
-                ))}
-            </div>
-            <p class="search-empty" data-search-empty hidden>没有找到匹配的文章。试试其他关键词，或清空搜索。</p>
-        </section>
+        <div class="home-content" data-route-content>
+            <section aria-labelledby="articles-heading">
+                <div class="articles-heading">
+                    <h2 id="articles-heading">文章</h2>
+                    <p data-search-status role="status" aria-live="polite" aria-atomic="true">{posts.length} 篇文章</p>
+                    <button class="search-clear" type="button" data-search-clear hidden>清空搜索</button>
+                </div>
+                <div id="home-posts" class="home-posts">
+                    {posts.map((post) => (
+                            <article class="panel post-card reveal-card" data-reveal data-tilt data-post-id={post.id}>
+                                <time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0, 10)}</time>
+                                <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+                                {post.data.description && <p class="post-description">{post.data.description}</p>}
+                                {post.data.tags.length > 0 && (
+                                        <ul class="post-tags" aria-label="文章标签">
+                                            {post.data.tags.map((tag) => (
+                                                    <li>
+                                                        <button type="button" data-search-tag={tag}
+                                                                aria-label={`搜索标签 ${tag}`}>#{tag}</button>
+                                                    </li>
+                                            ))}
+                                        </ul>
+                                )}
+                            </article>
+                    ))}
+                </div>
+                <p class="search-empty" data-search-empty hidden>没有找到匹配的文章。试试其他关键词，或清空搜索。</p>
+            </section>
+
+            {externalLinks.length > 0 && (
+                    <section class="friend-links" aria-labelledby="friend-links-heading">
+                        <h2 id="friend-links-heading">友情链接</h2>
+                        <ul class="friend-links-grid" role="list">
+                            {externalLinks.map(({name, icon, link}) => (
+                                    <li>
+                                        <a class="panel friend-link-card reveal-card" href={link} target="_blank" rel="noopener noreferrer" data-reveal data-tilt>
+                                            <span class="friend-link-icon" aria-hidden="true">
+                                                {icon.trim() ? (
+                                                        <img src={icon} width="32" height="32" loading="lazy" alt="" />
+                                                ) : (
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                                                            <path d="M10 13a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7l-1.7 1.7m2.4 4.6a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7l1.7-1.7" />
+                                                        </svg>
+                                                )}
+                                            </span>
+                                            <span class="friend-link-name">{name}</span>
+                                            <svg class="friend-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M7 17 17 7M7 7h10v10" />
+                                            </svg>
+                                        </a>
+                                    </li>
+                            ))}
+                        </ul>
+                    </section>
+            )}
+        </div>
     </main>
     <script>
         import '../scripts/home';
