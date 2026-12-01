@@ -115,6 +115,21 @@ pre {
     -webkit-overflow-scrolling: touch;
 }
 
+.astro-code[data-language]:not([data-language=""])::before {
+    content: attr(data-language);
+    display: block;
+    position: sticky;
+    left: 0;
+    width: max-content;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    user-select: none;
+}
+
 /*
  * Shiki 双主题（defaultColor: false）会产生 --shiki-light / --shiki-dark 两套变量，
  * 需要按配色方案选择。未加这段代码块会是透明前景色（看起来像没高亮）。

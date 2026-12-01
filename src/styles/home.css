@@ -6,8 +6,8 @@
 
 @media (min-width: 1101px) {
     .home-articles {
-        width: 40%;
-        max-width: 64rem;
+        width: var(--home-articles-width, 60vw);
+        max-width: min(80vw, 100%);
     }
 }
 
