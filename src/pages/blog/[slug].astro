@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {getCollection, render} from 'astro:content';
+import 'katex/dist/katex.min.css';
 
 export async function getStaticPaths() {
     const posts = await getCollection('blog');
@@ -47,3 +48,15 @@ const {Content} = await render(post);
         </div>
     </main>
 </BaseLayout>
+
+<style>
+    article :global(.katex-display) {
+        overflow-x: auto;
+        padding-block: 0.25em;
+    }
+
+    article :global(.katex-display > .katex) {
+        width: max-content;
+        min-width: 100%;
+    }
+</style>

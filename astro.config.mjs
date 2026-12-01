@@ -1,6 +1,8 @@
 // @ts-check
 import {defineConfig} from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import rehypeKatex from 'rehype-katex';
+import remarkMath from 'remark-math';
 
 export default defineConfig({
     // 用户主页仓库（user.github.io），base 必须保持默认 '/'
@@ -16,6 +18,8 @@ export default defineConfig({
         format: 'directory',
     },
     markdown: {
+        remarkPlugins: [remarkMath],
+        rehypePlugins: [rehypeKatex],
         shikiConfig: {
             // 双主题：light 走 CSS 变量，dark 用默认色。
             // 配合 global.css 里的 prefers-color-scheme 生效。
